@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Journey – Mathura · Vrindavan · Agra</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#FFD700;--gold2:#FFC200;--saffron:#FF6B00;--saffron2:#FF9500;
+  --deep:#04020E;--mid:#0A0520;--purple:#6B21A8;--indigo:#3730A3;
+  --teal:#0891B2;--rose:#BE185D;--white:#FFF;--sky:#38BDF8;--violet:#C084FC;
+  --glow-gold:0 0 20px rgba(255,215,0,0.6),0 0 60px rgba(255,215,0,0.2);
+  --glow-saffron:0 0 20px rgba(255,107,0,0.6),0 0 60px rgba(255,107,0,0.2);
+  --day1:#FFD700;--day2:#38BDF8;--day3:#C084FC;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--deep);color:var(--white);font-family:'IM Fell English',serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cursor{position:fixed;width:18px;height:18px;border-radius:50%;background:rgba(255,215,0,0.9);pointer-events:none;z-index:99999;mix-blend-mode:difference;transition:transform 0.15s ease,width 0.2s,height 0.2s;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,215,0,0.5);pointer-events:none;z-index:99998;transition:width 0.2s,height 0.2s;transform:translate(-50%,-50%)}
+@media(hover:none){.cursor,.cursor-ring{display:none}}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease}
+.loader-om{font-family:'Noto Serif Devanagari',serif;font-size:5rem;color:var(--gold);animation:omPulse 1.5s ease-in-out infinite;text-shadow:var(--glow-gold)}
+.loader-bar-wrap{width:260px;height:3px;background:rgba(255,215,0,0.15);border-radius:2px;margin-top:28px;overflow:hidden}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold),var(--saffron));width:0;animation:loadFill 2.5s ease forwards}
+.loader-text{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:4px;color:rgba(255,215,0,0.55);margin-top:14px;text-transform:uppercase}
+@keyframes omPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:0.7}}
+@keyframes loadFill{0%{width:0}100%{width:100%}}
+
+/* BG */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:linear-gradient(180deg,rgba(4,2,14,0.98) 0%,rgba(4,2,14,0) 100%);border-bottom:1px solid rgba(255,215,0,0.08);backdrop-filter:blur(4px)}
+.nav-brand{font-family:'Cinzel Decorative',serif;font-size:0.95rem;background:linear-gradient(90deg,var(--gold),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:10px}
+.nav-brand .diya{font-size:1.3rem;-webkit-text-fill-color:initial;filter:drop-shadow(0 0 8px #FF6B00);animation:flicker 3s ease-in-out infinite}
+@keyframes flicker{0%,100%{filter:drop-shadow(0 0 8px #FF6B00)}50%{filter:drop-shadow(0 0 18px #FF9500)}}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:2px;color:rgba(255,215,0,0.6);text-decoration:none;transition:color 0.3s,text-shadow 0.3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--gold);text-shadow:0 0 12px rgba(255,215,0,0.6)}
+.nav-btn{font-family:'Noto Serif Devanagari',serif;font-size:0.88rem;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.25);color:var(--gold);padding:7px 18px;border-radius:30px;cursor:none;transition:all 0.3s;letter-spacing:1px}
+.nav-btn:hover{background:rgba(255,215,0,0.15);box-shadow:var(--glow-gold)}
+@media(max-width:768px){nav{padding:14px 18px}.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 80px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.orb-1{width:500px;height:500px;background:rgba(255,107,0,0.1);top:0%;left:-15%;animation-delay:0s}
+.orb-2{width:400px;height:400px;background:rgba(107,33,168,0.12);top:15%;right:-8%;animation-delay:3s}
+.orb-3{width:350px;height:350px;background:rgba(8,145,178,0.09);bottom:15%;left:15%;animation-delay:5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+
+/* Mandala rings */
+.mandala-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(255,215,0,0.04);transform:translate(-50%,-50%);animation:ringRotate 40s linear infinite;pointer-events:none}
+.mandala-ring:nth-child(2){width:640px;height:640px}
+.mandala-ring:nth-child(3){width:520px;height:520px;border-color:rgba(255,107,0,0.05);animation-duration:28s;animation-direction:reverse}
+.mandala-ring:nth-child(4){width:400px;height:400px;border-color:rgba(255,215,0,0.06);animation-duration:20s}
+@keyframes ringRotate{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-tag{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:5px;color:var(--saffron);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:18px;animation:fadeDown 1s ease both}
+.hero-tag::before,.hero-tag::after{content:'';flex:1;max-width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--saffron))}
+.hero-tag::after{background:linear-gradient(90deg,var(--saffron),transparent)}
+.hero-big{font-family:'Cinzel Decorative',serif;font-size:clamp(3.5rem,11vw,9rem);font-weight:900;line-height:0.88;background:linear-gradient(160deg,var(--gold) 0%,#FFF8DC 35%,var(--gold2) 65%,var(--saffron) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown 1s 0.2s ease both;position:relative;margin-bottom:8px}
+.hero-big-glow{position:absolute;inset:0;background:linear-gradient(160deg,var(--gold),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:blur(22px);opacity:0.35;z-index:-1}
+.hero-sub{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(1.3rem,3.5vw,2.2rem);color:rgba(255,255,255,0.85);animation:fadeDown 1s 0.35s ease both;margin-bottom:4px}
+.hero-title2{font-family:'Cinzel Decorative',serif;font-size:clamp(2.2rem,7vw,6.5rem);font-weight:900;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--saffron) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown 1s 0.5s ease both;margin-bottom:24px}
+.pill-cities{display:inline-flex;align-items:center;gap:14px;background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.22);padding:12px 28px;border-radius:50px;font-family:'Cinzel',serif;font-size:clamp(0.8rem,2vw,1rem);letter-spacing:3px;color:var(--gold);margin-bottom:14px;animation:fadeUp 1s 0.65s ease both;backdrop-filter:blur(8px)}
+.pill-cities .sep{color:var(--saffron);font-size:1.3rem}
+.dates-badge{font-family:'Cinzel',serif;font-size:0.76rem;letter-spacing:2px;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:10px;animation:fadeUp 1s 0.75s ease both;margin-bottom:44px}
+.dates-arrow{color:var(--saffron)}
+
+.stats-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s 0.9s ease both}
+.stat-item{display:flex;flex-direction:column;align-items:center;padding:18px 22px;background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.1);border-radius:16px;min-width:100px;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;cursor:none}
+.stat-item:hover{transform:translateY(-8px);border-color:rgba(255,215,0,0.38);box-shadow:0 12px 40px rgba(0,0,0,0.5),var(--glow-gold)}
+.stat-emoji{font-size:1.7rem;margin-bottom:6px}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:1.8rem;color:var(--gold);line-height:1}
+.stat-lbl{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-top:4px}
+
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:3px;color:rgba(255,215,0,0.35);animation:bounce 2.5s infinite}
+.scroll-cue-line{width:1px;height:44px;background:linear-gradient(180deg,rgba(255,215,0,0.35),transparent)}
+
+/* ROAD */
+.road-section{position:relative;z-index:1;padding:20px 0;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(255,107,0,0.02),transparent)}
+.road-scene{position:relative;height:130px;max-width:1200px;margin:0 auto}
+.road-ground{position:absolute;bottom:0;left:0;right:0;height:52px;background:linear-gradient(180deg,#0d0d1a,#150c28)}
+.road-surface{position:absolute;bottom:0;left:0;right:0;height:36px;background:linear-gradient(180deg,#181230,#100d25)}
+.road-center{position:absolute;bottom:16px;left:0;right:0;height:2.5px;background:repeating-linear-gradient(90deg,transparent,transparent 22px,rgba(255,215,0,0.4) 22px,rgba(255,215,0,0.4) 52px);animation:dashMove 1.4s linear infinite}
+.road-edge-t{position:absolute;bottom:35px;left:0;right:0;height:1px;background:rgba(255,215,0,0.1)}
+.road-city{position:absolute;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-50%)}
+.road-city-flag{font-size:1.7rem;filter:drop-shadow(0 0 8px rgba(255,215,0,0.6));animation:flagWave 2s ease-in-out infinite}
+.road-city-name{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:2px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.road-city-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);margin-top:2px}
+@keyframes flagWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.vehicle-wrap{position:absolute;bottom:36px;animation:vehicleDrive 9s linear infinite;z-index:5}
+.vehicle-wrap.bus-wrap{animation:vehicleDrive 13s linear infinite 4s}
+@keyframes vehicleDrive{0%{left:-140px;opacity:0}5%{opacity:1}95%{opacity:1}100%{left:calc(100% + 140px);opacity:0}}
+@keyframes dashMove{from{background-position:0 0}to{background-position:74px 0}}
+
+/* MAIN LAYOUT */
+.main-container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:60px 20px}
+
+/* SECTION HEADERS */
+.section-eyebrow{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:5px;color:var(--saffron);text-transform:uppercase;display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:12px}
+.section-eyebrow::before,.section-eyebrow::after{content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--saffron))}
+.section-eyebrow::after{background:linear-gradient(90deg,var(--saffron),transparent)}
+.section-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,4.5vw,3.2rem);text-align:center;margin-bottom:50px;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─────────────────────────────────────────────────────────
+   DAY NAVIGATION — STICKY BOTTOM on mobile, TOP on desktop
+───────────────────────────────────────────────────────── */
+.day-nav{
+  display:flex;gap:0;background:rgba(4,2,14,0.92);
+  border:1px solid rgba(255,215,0,0.12);border-radius:16px;
+  overflow:hidden;margin-bottom:50px;backdrop-filter:blur(12px);
+  position:sticky;top:72px;z-index:800;
+}
+.day-nav-btn{
+  flex:1;padding:18px 12px;cursor:none;
+  font-family:'Cinzel',serif;font-size:0.74rem;letter-spacing:1.5px;
+  color:rgba(255,215,0,0.45);background:transparent;border:none;
+  border-bottom:3px solid transparent;transition:all 0.35s cubic-bezier(.4,0,.2,1);position:relative;
+  text-transform:uppercase;text-align:center;line-height:1.3;
+}
+.day-nav-btn .btn-day-num{font-size:0.62rem;opacity:0.6;display:block;margin-bottom:3px}
+.day-nav-btn .btn-city{font-size:0.72rem;display:block}
+.day-nav-btn .btn-date{font-size:0.6rem;color:rgba(255,255,255,0.3);display:block;margin-top:2px}
+.day-nav-btn.active-1{color:#FFE680;border-bottom-color:var(--day1);background:linear-gradient(180deg,rgba(255,215,0,0.14),rgba(255,215,0,0.03));box-shadow:inset 0 -3px 12px rgba(255,215,0,0.15);text-shadow:0 0 10px rgba(255,215,0,0.5)}
+.day-nav-btn.active-2{color:#8FE0FF;border-bottom-color:var(--day2);background:linear-gradient(180deg,rgba(56,189,248,0.14),rgba(56,189,248,0.03));box-shadow:inset 0 -3px 12px rgba(56,189,248,0.15);text-shadow:0 0 10px rgba(56,189,248,0.5)}
+.day-nav-btn.active-3{color:#E0C2FF;border-bottom-color:var(--day3);background:linear-gradient(180deg,rgba(192,132,252,0.14),rgba(192,132,252,0.03));box-shadow:inset 0 -3px 12px rgba(192,132,252,0.15);text-shadow:0 0 10px rgba(192,132,252,0.5)}
+.day-nav-btn:not(.active-1):not(.active-2):not(.active-3):hover{color:rgba(255,215,0,0.75);background:rgba(255,215,0,0.03)}
+
+/* Mobile day nav — fixed bottom pill, redesigned as individual segments */
+@media(max-width:768px){
+  .day-nav{
+    position:fixed;bottom:14px;left:50%;
+    width:calc(100% - 24px);max-width:440px;
+    top:auto;margin-bottom:0;z-index:900;
+    border:none;background:transparent;border-radius:0;
+    overflow:visible;backdrop-filter:none;
+    gap:7px;padding:6px;
+    background:rgba(10,6,24,0.55);
+    border-radius:22px;
+    box-shadow:0 10px 38px rgba(0,0,0,0.65),0 0 0 1px rgba(255,215,0,0.08);
+    backdrop-filter:blur(16px);
+    transform:translateX(-50%) translateY(0);
+    transition:transform 0.4s cubic-bezier(.4,0,.2,1),opacity 0.4s ease;
+    opacity:1;
+  }
+  .day-nav.nav-hidden{
+    transform:translateX(-50%) translateY(120%);
+    opacity:0;
+    pointer-events:none;
+  }
+  .day-nav-btn{
+    padding:11px 6px;border-radius:16px;
+    background:rgba(255,255,255,0.025);
+    border:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transform:scale(1);
+  }
+  .day-nav-btn .btn-day-num{font-size:0.56rem;letter-spacing:1.5px}
+  .day-nav-btn .btn-city{font-size:0.66rem}
+  .day-nav-btn .btn-date{display:none}
+  .day-nav-btn.active-1{
+    background:linear-gradient(160deg,rgba(255,215,0,0.22),rgba(255,107,0,0.1));
+    border:1.5px solid rgba(255,215,0,0.85);
+    box-shadow:0 0 0 3px rgba(255,215,0,0.12),0 0 24px rgba(255,215,0,0.4),inset 0 1px 0 rgba(255,255,255,0.15);
+    transform:scale(1.05);
+    color:#FFE680;
+    text-shadow:0 0 12px rgba(255,215,0,0.6);
+    z-index:2;
+  }
+  .day-nav-btn.active-2{
+    background:linear-gradient(160deg,rgba(56,189,248,0.22),rgba(2,132,199,0.1));
+    border:1.5px solid rgba(56,189,248,0.85);
+    box-shadow:0 0 0 3px rgba(56,189,248,0.12),0 0 24px rgba(56,189,248,0.4),inset 0 1px 0 rgba(255,255,255,0.15);
+    transform:scale(1.05);
+    color:#8FE0FF;
+    text-shadow:0 0 12px rgba(56,189,248,0.6);
+    z-index:2;
+  }
+  .day-nav-btn.active-3{
+    background:linear-gradient(160deg,rgba(192,132,252,0.22),rgba(124,58,237,0.1));
+    border:1.5px solid rgba(192,132,252,0.85);
+    box-shadow:0 0 0 3px rgba(192,132,252,0.12),0 0 24px rgba(192,132,252,0.4),inset 0 1px 0 rgba(255,255,255,0.15);
+    transform:scale(1.05);
+    color:#E0C2FF;
+    text-shadow:0 0 12px rgba(192,132,252,0.6);
+    z-index:2;
+  }
+}
+
+/* PANELS */
+.itinerary-panels{padding-bottom:100px}
+@media(max-width:768px){.itinerary-panels{padding-bottom:120px}}
+
+.day-panel{display:none;animation:panelIn 0.5s ease}
+.day-panel.active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* DAY HERO BANNER */
+.day-hero-banner{
+  display:flex;align-items:center;gap:20px;
+  background:rgba(255,255,255,0.02);border-radius:20px;
+  border:1px solid rgba(255,215,0,0.1);
+  padding:24px 28px;margin-bottom:36px;
+  position:relative;overflow:hidden;
+}
+.day-hero-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 0% 50%, rgba(255,215,0,0.06) 0%, transparent 60%);
+}
+.day-1 .day-hero-banner::before{background:radial-gradient(circle at 0% 50%, rgba(255,215,0,0.08) 0%, transparent 60%)}
+.day-2 .day-hero-banner::before{background:radial-gradient(circle at 0% 50%, rgba(56,189,248,0.08) 0%, transparent 60%)}
+.day-3 .day-hero-banner::before{background:radial-gradient(circle at 0% 50%, rgba(192,132,252,0.08) 0%, transparent 60%)}
+.dhb-num{font-family:'Cinzel Decorative',serif;font-size:3.5rem;font-weight:900;line-height:1;opacity:0.15;position:absolute;right:24px;top:50%;transform:translateY(-50%)}
+.dhb-icon{font-size:3rem;filter:drop-shadow(0 0 12px rgba(255,215,0,0.4));flex-shrink:0}
+.dhb-body{}
+.dhb-label{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;opacity:0.5;margin-bottom:4px}
+.dhb-date{font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;line-height:1.1}
+.day-1 .dhb-date{background:linear-gradient(135deg,var(--gold),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.day-2 .dhb-date{background:linear-gradient(135deg,var(--sky),#0284C7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.day-3 .dhb-date{background:linear-gradient(135deg,var(--violet),#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dhb-city{font-family:'Cinzel',serif;font-size:0.9rem;opacity:0.5;margin-top:4px;letter-spacing:2px}
+.dhb-count{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:1px;opacity:0.4;margin-top:6px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:128px;max-width:820px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:76px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--saffron),rgba(107,33,168,0))}
+.day-2 .timeline::before{background:linear-gradient(180deg,var(--sky),#0284C7,rgba(2,132,199,0))}
+.day-3 .timeline::before{background:linear-gradient(180deg,var(--violet),#7C3AED,rgba(124,58,237,0))}
+
+.t-row{position:relative;margin-bottom:14px;opacity:0;transform:translateX(-18px);transition:opacity 0.5s ease,transform 0.5s ease}
+.t-row.in{opacity:1;transform:translateX(0)}
+
+.t-time{
+  position:absolute;left:-128px;top:50%;transform:translateY(-50%);
+  width:64px;text-align:right;
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  color:rgba(255,215,0,0.75);letter-spacing:0.5px;line-height:1.25;
+  white-space:nowrap;
+}
+.day-2 .t-time{color:var(--sky)}
+.day-3 .t-time{color:var(--violet)}
+
+.t-node{position:absolute;left:-58px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--deep);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;transition:all 0.3s;z-index:2;box-shadow:0 0 0 4px rgba(255,215,0,0.05)}
+.t-node::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);transition:all 0.3s}
+.t-row:hover .t-node{box-shadow:0 0 18px rgba(255,215,0,0.5),0 0 0 6px rgba(255,215,0,0.08)}
+.t-row:hover .t-node::after{transform:scale(1.4)}
+.day-2 .t-node{border-color:var(--sky);box-shadow:0 0 0 4px rgba(56,189,248,0.05)}
+.day-2 .t-node::after{background:var(--sky)}
+.day-2 .t-row:hover .t-node{box-shadow:0 0 18px rgba(56,189,248,0.5),0 0 0 6px rgba(56,189,248,0.08)}
+.day-3 .t-node{border-color:var(--violet);box-shadow:0 0 0 4px rgba(192,132,252,0.05)}
+.day-3 .t-node::after{background:var(--violet)}
+.day-3 .t-row:hover .t-node{box-shadow:0 0 18px rgba(192,132,252,0.5),0 0 0 6px rgba(192,132,252,0.08)}
+
+.t-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,215,0,0.1);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:16px;cursor:none;transition:all 0.35s;position:relative;overflow:hidden}
+.t-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,rgba(255,215,0,0.04),transparent 60%);opacity:0;transition:opacity 0.3s}
+.t-card:hover::after{opacity:1}
+.t-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,var(--saffron),var(--gold));transition:width 0.3s;border-radius:14px 0 0 14px}
+.t-card:hover::before{width:3px}
+.t-card:hover{border-color:rgba(255,215,0,0.28);background:rgba(255,215,0,0.04);transform:translateX(6px);box-shadow:0 6px 32px rgba(0,0,0,0.5)}
+.t-card.special{background:linear-gradient(135deg,rgba(107,33,168,0.08),rgba(20,8,45,0.4));border-color:rgba(107,33,168,0.2)}
+.t-card.night{background:linear-gradient(135deg,rgba(10,5,30,0.7),rgba(6,3,20,0.9));border-color:rgba(107,33,168,0.15)}
+.day-2 .t-card::before{background:linear-gradient(180deg,var(--sky),#0284C7)}
+.day-2 .t-card:hover{border-color:rgba(56,189,248,0.28)}
+.day-3 .t-card::before{background:linear-gradient(180deg,var(--violet),#7C3AED)}
+.day-3 .t-card:hover{border-color:rgba(192,132,252,0.28)}
+
+.t-icon{width:60px;height:50px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.07);transition:transform 0.3s}
+.t-row:hover .t-icon{transform:scale(1.1)}
+.t-body{flex:1;min-width:0}
+.t-name{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:600;color:#FFF0C0;margin-bottom:3px}
+.t-desc{font-family:'IM Fell English',serif;font-style:italic;font-size:0.8rem;color:rgba(255,255,255,0.48);line-height:1.4}
+.t-badge{font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:1px;padding:3px 8px;border-radius:20px;background:rgba(255,107,0,0.15);color:var(--saffron);border:1px solid rgba(255,107,0,0.2);flex-shrink:0;text-transform:uppercase}
+
+@media(max-width:600px){
+  .timeline{padding-left:86px}
+  .timeline::before{left:50px}
+  .t-time{left:-86px;font-size:0.62rem;width:44px}
+  .t-node{left:-34px;width:18px;height:18px}
+  .t-node::after{width:5px;height:5px}
+  .t-icon{width:48px;height:44px;font-size:1.5rem}
+  .t-name{font-size:0.82rem}
+  .t-desc{font-size:0.75rem}
+  .day-hero-banner{padding:18px 18px}
+}
+
+/* JOURNEY BANNER */
+.journey-banner{max-width:820px;margin:28px auto;padding-left:80px}
+.journey-banner.bottom{padding-left:0;margin-top:0}
+.j-inner{border:1px dashed rgba(255,215,0,0.18);border-radius:14px;padding:18px 24px;overflow:hidden;background:rgba(255,215,0,0.015);display:flex;align-items:center;gap:16px;position:relative}
+.j-dash{position:absolute;bottom:14px;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,transparent,transparent 14px,rgba(255,215,0,0.2) 14px,rgba(255,215,0,0.2) 28px);animation:dashMove 1.2s linear infinite}
+.j-car{position:absolute;bottom:16px;left:-50px;font-size:1.5rem;animation:jCar 5s linear infinite}
+@keyframes jCar{0%{left:-50px}100%{left:calc(100% + 50px)}}
+.j-from,.j-to{font-family:'Cinzel',serif;font-size:0.78rem;color:var(--saffron);letter-spacing:1px;flex-shrink:0}
+.j-arr{color:rgba(255,215,0,0.5);font-size:1.2rem}
+.j-label{font-family:'IM Fell English',serif;font-style:italic;font-size:0.8rem;color:rgba(255,255,255,0.3);flex:1;text-align:center}
+@media(max-width:600px){.journey-banner{padding-left:0}.j-label{font-size:0.7rem}}
+
+/* MAP */
+.map-section{position:relative;z-index:1;padding:60px 20px;text-align:center}
+.journey-map{max-width:860px;margin:0 auto;background:rgba(255,255,255,0.02);border:1px solid rgba(255,215,0,0.12);border-radius:24px;padding:44px 36px;position:relative;overflow:hidden}
+.map-car{position:absolute;font-size:1.3rem;animation:mapCarJourney 8s ease-in-out infinite;bottom:64px}
+@keyframes mapCarJourney{0%,5%{left:12%}35%,45%{left:47%}75%,100%{left:81%}}
+.map-path-svg{width:100%;height:70px;overflow:visible;margin-bottom:18px}
+.map-cities-row{display:flex;justify-content:space-around;align-items:flex-end}
+.map-city-item{display:flex;flex-direction:column;align-items:center;gap:7px}
+.map-city-emoji{font-size:2.8rem;filter:drop-shadow(0 0 12px rgba(255,215,0,0.5));animation:cityFloat 3s ease-in-out infinite}
+.map-city-item:nth-child(2) .map-city-emoji{animation-delay:1.2s;filter:drop-shadow(0 0 12px rgba(56,189,248,0.5))}
+.map-city-item:nth-child(3) .map-city-emoji{animation-delay:2.4s;filter:drop-shadow(0 0 12px rgba(192,132,252,0.5))}
+.map-city-lbl{font-family:'Cinzel',serif;font-size:0.9rem;color:var(--gold);letter-spacing:1px}
+.map-city-date{font-family:'IM Fell English',serif;font-style:italic;font-size:0.75rem;color:rgba(255,255,255,0.38)}
+.map-pulse{width:13px;height:13px;border-radius:50%;background:var(--gold);animation:mapPulse 2s ease-in-out infinite}
+.map-city-item:nth-child(2) .map-pulse{background:var(--sky);animation-delay:0.7s}
+.map-city-item:nth-child(3) .map-pulse{background:var(--violet);animation-delay:1.4s}
+@keyframes mapPulse{0%{box-shadow:0 0 0 0 rgba(255,215,0,0.6)}70%{box-shadow:0 0 0 14px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
+@keyframes cityFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* HIGHLIGHTS */
+.hlights{position:relative;z-index:1;padding:40px 20px 80px;max-width:1100px;margin:0 auto}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.hcard{border:1px solid rgba(255,215,0,0.1);border-radius:16px;padding:28px 18px;text-align:center;cursor:none;transition:all 0.4s;position:relative;overflow:hidden;background:rgba(255,215,0,0.025);opacity:0;transform:translateY(22px)}
+.hcard.in{opacity:1;transform:translateY(0)}
+.hcard::before{content:'';position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(255,215,0,0.07),transparent 70%);opacity:0;transition:opacity 0.4s}
+.hcard:hover::before{opacity:1}
+.hcard:hover{transform:translateY(-10px) scale(1.02);border-color:rgba(255,215,0,0.35);box-shadow:0 18px 45px rgba(0,0,0,0.6),var(--glow-gold)}
+.hcard-icon{font-size:2.2rem;margin-bottom:12px;display:block}
+.hcard-name{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:1px;color:rgba(255,240,175,0.8)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:60px 20px 36px;border-top:1px solid rgba(255,215,0,0.08)}
+.footer-lotus{font-size:2.3rem;display:inline-block;animation:lotusGlow 3s ease-in-out infinite alternate;margin-bottom:14px}
+@keyframes lotusGlow{from{filter:drop-shadow(0 0 8px rgba(255,215,0,0.3))}to{filter:drop-shadow(0 0 24px rgba(255,215,0,0.8))}}
+.footer-radhe{font-family:'Noto Serif Devanagari',serif;font-size:2.2rem;color:var(--gold);text-shadow:var(--glow-gold);margin-bottom:10px}
+.footer-tagline{font-family:'IM Fell English',serif;font-style:italic;font-size:0.95rem;color:rgba(255,255,255,0.35);letter-spacing:1px}
+
+/* SPARKS */
+.spark{position:fixed;pointer-events:none;z-index:9999;font-size:1.1rem;animation:sparkFly 2s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0.1) rotate(var(--tr))}}
+
+/* FLOATING DIYAS */
+.floating-diya{position:fixed;pointer-events:none;z-index:2;font-size:1.3rem;animation:diyaFloat linear infinite;filter:drop-shadow(0 0 6px rgba(255,107,0,0.5))}
+@keyframes diyaFloat{0%{transform:translateY(110vh) translateX(0) rotate(-10deg);opacity:0}10%{opacity:1}90%{opacity:0.5}100%{transform:translateY(-10vh) translateX(var(--drift)) rotate(10deg);opacity:0}}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+/* REVEAL */
+@media(prefers-reduced-motion:reduce){
+  .t-row,.hcard{opacity:1;transform:none;transition:none}
+  .orb,.mandala-ring,.floating-diya,.spark,.cursor,.cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<div id="loader">
+  <div class="loader-om">ॐ</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Divine Journey Loading…</div>
+</div>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span class="diya">🪔</span> Divine Journey</div>
+  <div class="nav-links">
+    <a href="#itinerary">Itinerary</a>
+    <a href="#map-section">Map</a>
+    <a href="#highlights">Highlights</a>
+  </div>
+  <button class="nav-btn">ॐ जय श्री कृष्ण</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="mandala-ring"></div>
+  <div class="mandala-ring"></div>
+  <div class="mandala-ring"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-tag">✦ जय श्री राम ✦</div>
+  <div class="hero-big">3 Days<span class="hero-big-glow">3 Days</span></div>
+  <div class="hero-sub">Spiritual &amp; Heritage</div>
+  <div class="hero-title2">Journey</div>
+
+  <div class="pill-cities">
+    <span>Mathura</span><span class="sep">•</span>
+    <span>Vrindavan</span><span class="sep">•</span>
+    <span>Agra</span>
+  </div>
+  <div class="dates-badge">
+    <span>3 July (Evening)</span>
+    <span class="dates-arrow">⟶</span>
+    <span>5 July (Night)</span>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-emoji">🛤️</div><div class="stat-num" data-target="108">0</div><div class="stat-lbl">KM of Memories</div></div>
+    <div class="stat-item"><div class="stat-emoji">🏛️</div><div class="stat-num" data-target="25">0</div><div class="stat-lbl">Attractions</div></div>
+    <div class="stat-item"><div class="stat-emoji">🗓️</div><div class="stat-num" data-target="3">0</div><div class="stat-lbl">Divine Days</div></div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><div class="scroll-cue-line"></div></div>
+</section>
+
+<!-- ROAD -->
+<div class="road-section">
+  <div class="road-scene">
+    <svg style="position:absolute;bottom:36px;left:0;right:0;width:100%;height:65px;opacity:0.07" viewBox="0 0 1200 65" preserveAspectRatio="none">
+      <path d="M0,65 L0,38 Q60,18 120,32 Q180,46 240,22 Q310,4 380,28 Q440,48 500,18 Q560,0 620,26 Q680,48 740,16 Q800,0 860,28 Q920,52 980,20 Q1040,0 1100,26 Q1150,46 1200,28 L1200,65 Z" fill="#FFD700"/>
+    </svg>
+    <div class="road-ground"></div>
+    <div class="road-surface"></div>
+    <div class="road-center"></div>
+    <div class="road-edge-t"></div>
+    <div class="road-city" style="left:14%">
+      <div class="road-city-flag">🛕</div>
+      <div class="road-city-name">MATHURA</div>
+      <div class="road-city-dot"></div>
+    </div>
+    <div class="road-city" style="left:50%">
+      <div class="road-city-flag" style="filter:drop-shadow(0 0 8px rgba(56,189,248,0.7))">🎡</div>
+      <div class="road-city-name" style="color:#38BDF8;text-shadow:0 0 10px rgba(56,189,248,0.5)">VRINDAVAN</div>
+      <div class="road-city-dot" style="background:#38BDF8;box-shadow:0 0 10px #38BDF8"></div>
+    </div>
+    <div class="road-city" style="left:86%">
+      <div class="road-city-flag" style="filter:drop-shadow(0 0 8px rgba(192,132,252,0.7))">🕌</div>
+      <div class="road-city-name" style="color:#C084FC;text-shadow:0 0 10px rgba(192,132,252,0.5)">AGRA</div>
+      <div class="road-city-dot" style="background:#C084FC;box-shadow:0 0 10px #C084FC"></div>
+    </div>
+    <div class="vehicle-wrap">
+      <svg width="100" viewBox="0 0 130 58" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="hl" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFF99" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFFF00" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="65" cy="55" rx="48" ry="4" fill="rgba(0,0,0,0.4)"/>
+        <rect x="8" y="28" width="114" height="22" rx="6" fill="#9D7000"/>
+        <rect x="8" y="28" width="114" height="10" rx="3" fill="#B8860B"/>
+        <rect x="22" y="14" width="72" height="20" rx="8" fill="#FFD700"/>
+        <rect x="22" y="14" width="72" height="8" rx="5" fill="#FFF0A0"/>
+        <rect x="26" y="17" width="28" height="14" rx="4" fill="rgba(135,206,250,0.85)" stroke="rgba(255,215,0,0.3)" stroke-width="0.5"/>
+        <rect x="59" y="17" width="28" height="14" rx="4" fill="rgba(135,206,250,0.85)" stroke="rgba(255,215,0,0.3)" stroke-width="0.5"/>
+        <ellipse cx="120" cy="36" rx="14" ry="10" fill="url(#hl)" opacity="0.8"/>
+        <ellipse cx="10" cy="36" rx="6" ry="5" fill="#FF2200" opacity="0.7"/>
+        <circle cx="35" cy="48" r="10" fill="#111" stroke="#FFD700" stroke-width="2"/>
+        <circle cx="35" cy="48" r="5" fill="#555" stroke="#FFD700" stroke-width="1"/>
+        <circle cx="35" cy="48" r="2" fill="#FFD700"/>
+        <circle cx="92" cy="48" r="10" fill="#111" stroke="#FFD700" stroke-width="2"/>
+        <circle cx="92" cy="48" r="5" fill="#555" stroke="#FFD700" stroke-width="1"/>
+        <circle cx="92" cy="48" r="2" fill="#FFD700"/>
+        <text x="66" y="40" text-anchor="middle" font-size="11" fill="#FF6B00" font-family="serif" font-weight="bold">ॐ</text>
+      </svg>
+    </div>
+    <div class="vehicle-wrap bus-wrap">
+      <svg width="120" viewBox="0 0 150 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="75" cy="57" rx="58" ry="4" fill="rgba(0,0,0,0.35)"/>
+        <rect x="5" y="16" width="140" height="36" rx="8" fill="#1a1060"/>
+        <rect x="5" y="16" width="140" height="14" rx="6" fill="#2a1888"/>
+        <rect x="12" y="20" width="24" height="10" rx="3" fill="rgba(135,206,250,0.7)"/>
+        <rect x="42" y="20" width="24" height="10" rx="3" fill="rgba(135,206,250,0.7)"/>
+        <rect x="72" y="20" width="24" height="10" rx="3" fill="rgba(135,206,250,0.7)"/>
+        <rect x="102" y="20" width="24" height="10" rx="3" fill="rgba(135,206,250,0.7)"/>
+        <text x="75" y="39" text-anchor="middle" font-size="9" fill="rgba(255,215,0,0.7)" font-family="sans-serif">MATHURA • AGRA</text>
+        <ellipse cx="138" cy="38" rx="12" ry="8" fill="url(#hl)" opacity="0.6"/>
+        <circle cx="32" cy="50" r="9" fill="#111" stroke="#FFD700" stroke-width="1.5"/>
+        <circle cx="32" cy="50" r="4" fill="#444"/>
+        <circle cx="116" cy="50" r="9" fill="#111" stroke="#FFD700" stroke-width="1.5"/>
+        <circle cx="116" cy="50" r="4" fill="#444"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ITINERARY -->
+<div class="main-container" id="itinerary">
+  <div class="section-eyebrow">Your Sacred Path</div>
+  <h2 class="section-title">3-Day Divine Itinerary</h2>
+
+  <!-- DAY NAV -->
+  <div class="day-nav" id="dayNav">
+    <button class="day-nav-btn active-1" data-day="1">
+      <span class="btn-day-num">DAY 1</span>
+      <span class="btn-city">🛕 Mathura</span>
+      <span class="btn-date">3 July · Evening</span>
+    </button>
+    <button class="day-nav-btn" data-day="2">
+      <span class="btn-day-num">DAY 2</span>
+      <span class="btn-city">🌸 Mathura + Vrindavan</span>
+      <span class="btn-date">4 July · Full Day</span>
+    </button>
+    <button class="day-nav-btn" data-day="3">
+      <span class="btn-day-num">DAY 3</span>
+      <span class="btn-city">🕌 Agra</span>
+      <span class="btn-date">5 July · Full Day</span>
+    </button>
+  </div>
+
+  <div class="itinerary-panels">
+
+    <!-- DAY 1 -->
+    <div class="day-panel day-1 active" id="panel-1">
+      <div class="day-hero-banner">
+        <div class="dhb-num">01</div>
+        <div class="dhb-icon">🛕</div>
+        <div class="dhb-body">
+          <div class="dhb-label">Day One</div>
+          <div class="dhb-date">3 July — Evening</div>
+          <div class="dhb-city">MATHURA</div>
+          <div class="dhb-count">4 sacred stops · ~5 hours</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">5:00<br>PM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🛕</div><div class="t-body"><div class="t-name">Vishram Ghat</div><div class="t-desc">Sacred ghat on the banks of Yamuna where Lord Krishna is believed to have rested after slaying Kansa.</div></div><div class="t-badge">Must Visit</div></div></div>
+        <div class="t-row"><div class="t-time">6:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🔥</div><div class="t-body"><div class="t-name">Yamuna Aarti</div><div class="t-desc">Peaceful evening aarti on the banks of Yamuna — a divine, soul-stirring spiritual experience.</div></div></div></div>
+        <div class="t-row"><div class="t-time">7:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🏛️</div><div class="t-body"><div class="t-name">Dwarkadhish Temple</div><div class="t-desc">Beautiful temple dedicated to Lord Krishna — a must visit landmark of Mathura.</div></div></div></div>
+        <div class="t-row"><div class="t-time">8:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🛍️</div><div class="t-body"><div class="t-name">Mathura Market</div><div class="t-desc">Explore local markets for sweets, pedhas, peda laddoos, souvenirs and handicrafts.</div></div></div></div>
+        <div class="t-row"><div class="t-time">10:00<br>PM</div><div class="t-node"></div><div class="t-card night"><div class="t-icon">🌙</div><div class="t-body"><div class="t-name">End of Day 1</div><div class="t-desc">Return to stay. Rest well for an amazing divine Day 2!</div></div><div class="t-badge" style="background:rgba(107,33,168,0.2);color:#C084FC;border-color:rgba(107,33,168,0.3)">Rest</div></div></div>
+      </div>
+    </div>
+
+    <!-- BANNER 1→2 -->
+    <div class="journey-banner bottom" style="padding-left:0;max-width:820px;margin:24px auto">
+      <div class="j-inner">
+        <div class="j-dash"></div>
+        <div class="j-car">🚗</div>
+        <span class="j-from">Mathura</span>
+        <span class="j-arr">⟶</span>
+        <span class="j-label">Next Morning — Continue to Vrindavan (11 km)</span>
+        <span class="j-arr">⟶</span>
+        <span class="j-to">Vrindavan</span>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-panel day-2" id="panel-2">
+      <div class="day-hero-banner">
+        <div class="dhb-num">02</div>
+        <div class="dhb-icon">🌸</div>
+        <div class="dhb-body">
+          <div class="dhb-label">Day Two</div>
+          <div class="dhb-date">4 July — Full Day</div>
+          <div class="dhb-city">MATHURA + VRINDAVAN</div>
+          <div class="dhb-count">11 divine stops · ~16 hours</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">6:00<br>AM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🙏</div><div class="t-body"><div class="t-name">Shri Krishna Janmabhoomi</div><div class="t-desc">Birthplace of Lord Krishna — the most sacred place in all of Mathura.</div></div><div class="t-badge">Holy</div></div></div>
+        <div class="t-row"><div class="t-time">8:00<br>AM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🔱</div><div class="t-body"><div class="t-name">Bhuteshwar Mahadev</div><div class="t-desc">Ancient Shiva temple with deep mythological significance and serene atmosphere.</div></div></div></div>
+        <div class="t-row"><div class="t-time">9:00<br>AM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">📖</div><div class="t-body"><div class="t-name">Gita Mandir</div><div class="t-desc">Temple with verses of Bhagavad Gita inscribed beautifully on the walls.</div></div></div></div>
+        <div class="t-row"><div class="t-time">11:00<br>AM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🌸</div><div class="t-body"><div class="t-name">Prem Mandir</div><div class="t-desc">Stunning white marble temple with breathtaking architecture and beautiful gardens.</div></div><div class="t-badge">Must Visit</div></div></div>
+        <div class="t-row"><div class="t-time">12:30<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">☮️</div><div class="t-body"><div class="t-name">ISKCON Temple</div><div class="t-desc">Spiritual vibes and deeply peaceful environment for meditation and devotion.</div></div></div></div>
+        <div class="t-row"><div class="t-time">2:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🌿</div><div class="t-body"><div class="t-name">Nidhivan</div><div class="t-desc">Mysterious sacred grove where Lord Krishna is believed to perform Raas Leela every night.</div></div></div></div>
+        <div class="t-row"><div class="t-time">3:30<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🎭</div><div class="t-body"><div class="t-name">Seva Kunj</div><div class="t-desc">Another divine and mystical place eternally associated with Raas Leela.</div></div></div></div>
+        <div class="t-row"><div class="t-time">5:00<br>PM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🪔</div><div class="t-body"><div class="t-name">Banke Bihari Temple</div><div class="t-desc">The most famous and beloved temple of Lord Krishna in all of Vrindavan.</div></div><div class="t-badge">Must Visit</div></div></div>
+        <div class="t-row"><div class="t-time">6:30<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🕌</div><div class="t-body"><div class="t-name">Radha Raman Temple</div><div class="t-desc">One of the most important and revered temples in the whole of Vrindavan.</div></div></div></div>
+        <div class="t-row"><div class="t-time">7:30<br>PM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">✨</div><div class="t-body"><div class="t-name">Prem Mandir Light Show</div><div class="t-desc">Utterly mesmerizing light and sound show — the ultimate evening spectacle.</div></div><div class="t-badge">Spectacular</div></div></div>
+        <div class="t-row"><div class="t-time">9:00<br>PM</div><div class="t-node"></div><div class="t-card night"><div class="t-icon">🌊</div><div class="t-body"><div class="t-name">Keshi Ghat Aarti</div><div class="t-desc">Divine aarti on the sacred banks of the Yamuna river — a perfect end to the day.</div></div><div class="t-badge" style="background:rgba(255,107,0,0.15);color:var(--saffron);border-color:rgba(255,107,0,0.25)">🔥 Aarti</div></div></div>
+      </div>
+
+      <!-- Banner 2→3 inside day 2 -->
+      <div class="journey-banner" style="padding-left:0;margin-top:28px">
+        <div class="j-inner">
+          <div class="j-dash"></div>
+          <div class="j-car">🚌</div>
+          <span class="j-from">Vrindavan</span>
+          <span class="j-arr">⟶⟶</span>
+          <span class="j-label">Early Morning — Depart for the City of Taj (200 km · ~3 hrs)</span>
+          <span class="j-arr">⟶⟶</span>
+          <span class="j-to">Agra</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-panel day-3" id="panel-3">
+      <div class="day-hero-banner">
+        <div class="dhb-num">03</div>
+        <div class="dhb-icon">🕌</div>
+        <div class="dhb-body">
+          <div class="dhb-label">Day Three</div>
+          <div class="dhb-date">5 July — Full Day</div>
+          <div class="dhb-city">AGRA</div>
+          <div class="dhb-count">7 landmark stops · ~15 hours</div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">6:00<br>AM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🚗</div><div class="t-body"><div class="t-name">Depart for Agra</div><div class="t-desc">Start your journey to the legendary city of Taj — 200 km, approx. 3 hours.</div></div></div></div>
+        <div class="t-row"><div class="t-time">8:00<br>AM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🕌</div><div class="t-body"><div class="t-name">Taj Mahal</div><div class="t-desc">Eternal symbol of love and one of the Seven Wonders of the World. Arrive at sunrise!</div></div><div class="t-badge">Wonder</div></div></div>
+        <div class="t-row"><div class="t-time">10:00<br>AM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🏰</div><div class="t-body"><div class="t-name">Agra Fort</div><div class="t-desc">A UNESCO World Heritage Site — historic Mughal fort with rich architecture and history.</div></div></div></div>
+        <div class="t-row"><div class="t-time">12:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">⛩️</div><div class="t-body"><div class="t-name">Itmad-ud-Daulah</div><div class="t-desc">The exquisite "Baby Taj" — a jewel of Mughal architecture set in beautiful gardens.</div></div></div></div>
+        <div class="t-row"><div class="t-time">2:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">🌳</div><div class="t-body"><div class="t-name">Mehtab Bagh</div><div class="t-desc">The best view of Taj Mahal from across the serene Yamuna river at sunset.</div></div></div></div>
+        <div class="t-row"><div class="t-time">4:00<br>PM</div><div class="t-node"></div><div class="t-card"><div class="t-icon">👑</div><div class="t-body"><div class="t-name">Akbar's Tomb (Sikandra)</div><div class="t-desc">Magnificent mausoleum of the great Mughal Emperor Akbar — a stunning garden tomb.</div></div></div></div>
+        <div class="t-row"><div class="t-time">6:00<br>PM</div><div class="t-node"></div><div class="t-card special"><div class="t-icon">🌐</div><div class="t-body"><div class="t-name">Fatehpur Sikri</div><div class="t-desc">UNESCO World Heritage ghost city — Akbar's abandoned Mughal capital, frozen in time.</div></div><div class="t-badge">UNESCO</div></div></div>
+        <div class="t-row"><div class="t-time">9:00<br>PM</div><div class="t-node"></div><div class="t-card night"><div class="t-icon">💜</div><div class="t-body"><div class="t-name">Trip Complete ✦</div><div class="t-desc">End of an unforgettable divine journey. Carry the blessings and memories forever.</div></div><div class="t-badge" style="background:rgba(192,132,252,0.15);color:var(--violet);border-color:rgba(192,132,252,0.25)">🌟 Done</div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section" id="map-section">
+  <div class="section-eyebrow">Your Journey Map</div>
+  <h2 class="section-title" style="margin-bottom:36px">Mathura → Vrindavan → Agra</h2>
+  <div class="journey-map">
+    <div class="map-car">🚗</div>
+    <svg class="map-path-svg" viewBox="0 0 800 70" preserveAspectRatio="none" style="overflow:visible">
+      <defs>
+        <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFD700"/>
+          <stop offset="50%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#C084FC"/>
+        </linearGradient>
+        <filter id="glow2"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M80,50 Q250,10 400,50 Q550,90 720,50" stroke="url(#pathGrad)" stroke-width="6" fill="none" opacity="0.25" filter="url(#glow2)"/>
+      <path d="M80,50 Q250,10 400,50 Q550,90 720,50" stroke="url(#pathGrad)" stroke-width="2" fill="none" stroke-dasharray="8 5" opacity="0.85"/>
+      <circle cx="80" cy="50" r="8" fill="#FFD700" opacity="0.9"/>
+      <circle cx="400" cy="50" r="8" fill="#38BDF8" opacity="0.9"/>
+      <circle cx="720" cy="50" r="8" fill="#C084FC" opacity="0.9"/>
+    </svg>
+    <div class="map-cities-row">
+      <div class="map-city-item"><div class="map-city-emoji">🛕</div><div class="map-city-lbl">Mathura</div><div class="map-city-date">3 July (Eve)</div><div class="map-pulse"></div></div>
+      <div class="map-city-item"><div class="map-city-emoji">🎡</div><div class="map-city-lbl" style="color:#38BDF8">Vrindavan</div><div class="map-city-date">4 July (Full Day)</div><div class="map-pulse"></div></div>
+      <div class="map-city-item"><div class="map-city-emoji">🕌</div><div class="map-city-lbl" style="color:#C084FC">Agra</div><div class="map-city-date">5 July (Full Day)</div><div class="map-pulse"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div class="hlights" id="highlights">
+  <div class="section-eyebrow">What Makes It Special</div>
+  <h2 class="section-title">Trip Highlights</h2>
+  <div class="hgrid">
+    <div class="hcard"><span class="hcard-icon">ॐ</span><div class="hcard-name">Spiritual Experience</div></div>
+    <div class="hcard"><span class="hcard-icon">🏛️</span><div class="hcard-name">Heritage Monuments</div></div>
+    <div class="hcard"><span class="hcard-icon">🔥</span><div class="hcard-name">Divine Aartis</div></div>
+    <div class="hcard"><span class="hcard-icon">🛍️</span><div class="hcard-name">Local Markets</div></div>
+    <div class="hcard"><span class="hcard-icon">📸</span><div class="hcard-name">Beautiful Memories</div></div>
+    <div class="hcard"><span class="hcard-icon">🕊️</span><div class="hcard-name">Peace &amp; Positivity</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-lotus">🪷</div>
+  <div class="footer-radhe">राधे राधे</div>
+  <div class="footer-tagline">Where every step is divine, and every moment is a memory.</div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loader');
+    l.style.opacity = '0';
+    setTimeout(() => l.style.display = 'none', 800);
+    startCounters();
+    launchDiyas();
+  }, 2800);
+});
+
+// CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.t-card,.hcard,.stat-item').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.width = '58px'; ring.style.height = '58px'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.width = '42px'; ring.style.height = '42px'; });
+});
+
+// STARS CANVAS
+(function () {
+  const c = document.getElementById('bg-canvas');
+  const ctx = c.getContext('2d');
+  let stars = [], shoots = [], t = 0;
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    stars = [];
+    const n = Math.floor(c.width * c.height / 4500);
+    for (let i = 0; i < n; i++) stars.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.6 + 0.2, ph: Math.random() * Math.PI * 2, sp: Math.random() * 0.012 + 0.003 });
+  }
+  function frame() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    t += 0.016;
+    stars.forEach(s => {
+      const op = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,240,170,${op})`; ctx.fill();
+    });
+    if (Math.random() < 0.003) shoots.push({ x: Math.random() * c.width, y: Math.random() * c.height * 0.5, vx: 5 + Math.random() * 4, vy: 1.5 + Math.random() * 2, life: 1 });
+    shoots = shoots.filter(s => {
+      s.x += s.vx; s.y += s.vy; s.life -= 0.022;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 9, s.y - s.vy * 9);
+      ctx.strokeStyle = `rgba(255,240,170,${s.life * 0.75})`; ctx.lineWidth = 1.5; ctx.stroke();
+      return s.life > 0 && s.x < c.width && s.y < c.height;
+    });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', resize);
+  resize(); frame();
+})();
+
+// COUNTERS
+function startCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let cur = 0; const step = target / 60;
+    const iv = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + (target === 108 ? '+' : target === 25 ? '+' : '');
+      if (cur >= target) clearInterval(iv);
+    }, 25);
+  });
+}
+
+// INTERSECTION OBSERVER REVEAL
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+
+function observeItems() {
+  document.querySelectorAll('.t-row:not(.in), .hcard:not(.in)').forEach((el, i) => {
+    el.style.transitionDelay = (i * 55) + 'ms';
+    revObs.observe(el);
+  });
+}
+observeItems();
+
+// DAY SWITCHING
+const panels = { 1: 'panel-1', 2: 'panel-2', 3: 'panel-3' };
+document.querySelectorAll('.day-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const day = btn.dataset.day;
+    // Update buttons
+    document.querySelectorAll('.day-nav-btn').forEach(b => {
+      b.classList.remove('active-1', 'active-2', 'active-3');
+    });
+    btn.classList.add('active-' + day);
+    // Update panels
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(panels[day]).classList.add('active');
+    // Scroll to itinerary section (not to the very top) - smart scroll
+    const itin = document.getElementById('itinerary');
+    const offset = itin.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: offset, behavior: 'smooth' });
+    setTimeout(observeItems, 100);
+  });
+});
+
+// Hide/show fixed mobile day-nav pill based on whether the itinerary section is in view
+(function () {
+  const dayNav = document.getElementById('dayNav');
+  const itinSection = document.getElementById('itinerary');
+  if (!dayNav || !itinSection) return;
+  function checkMobile() { return window.innerWidth <= 768; }
+  function updateNav() {
+    if (!checkMobile()) { dayNav.classList.remove('nav-hidden'); return; }
+    const rect = itinSection.getBoundingClientRect();
+    const navHeight = dayNav.offsetHeight + 24; // pill height + bottom gap buffer
+    // Show only while the itinerary section's content is still meaningfully above the pill's reserved space
+    const stillInItinerary = rect.top < (window.innerHeight - navHeight) && rect.bottom > navHeight;
+    if (stillInItinerary) {
+      dayNav.classList.remove('nav-hidden');
+    } else {
+      dayNav.classList.add('nav-hidden');
+    }
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+})();
+
+// CLICK SPARKS
+const sparkEmojis = ['🪔', '✨', '🌟', '🙏', '🌸', '🔥', '💫', 'ॐ'];
+document.addEventListener('click', e => {
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.textContent = sparkEmojis[Math.floor(Math.random() * sparkEmojis.length)];
+    const angle = Math.random() * 360;
+    const dist = 55 + Math.random() * 90;
+    const tx = Math.cos(angle * Math.PI / 180) * dist;
+    const ty = Math.sin(angle * Math.PI / 180) * dist - 40;
+    s.style.cssText = `left:${e.clientX - 12}px;top:${e.clientY - 12}px;--tx:${tx}px;--ty:${ty}px;--tr:${Math.random() * 360}deg;animation-delay:${i * 0.05}s;`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2200);
+  }
+});
+
+// FLOATING DIYAS
+function launchDiyas() {
+  const diyas = ['🪔', '🌸', '🌟', '✨'];
+  setInterval(() => {
+    const d = document.createElement('div');
+    d.className = 'floating-diya';
+    d.textContent = diyas[Math.floor(Math.random() * diyas.length)];
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.setProperty('--drift', (Math.random() - 0.5) * 100 + 'px');
+    d.style.animationDuration = (9 + Math.random() * 7) + 's';
+    d.style.animationDelay = Math.random() * 2 + 's';
+    d.style.fontSize = (0.8 + Math.random() * 0.7) + 'rem';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 16000);
+  }, 2000);
+}
+
+// PARALLAX ORBS
+window.addEventListener('mousemove', e => {
+  const xr = (e.clientX / window.innerWidth - 0.5) * 18;
+  const yr = (e.clientY / window.innerHeight - 0.5) * 18;
+  document.querySelectorAll('.orb').forEach((o, i) => {
+    const s = (i + 1) * 0.35;
+    o.style.transform = `translate(${xr * s}px,${yr * s}px)`;
+  });
+});
+</script>
+</body>
+</html>
